@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Applicant Dashboard</h2>
+  <p>Profile: {{ profile.user.get_full_name }} | {{ profile.phone }}</p>
+
+  <section>
+    <h3>Available Jobs</h3>
+    <ul>
+      {% for job in jobs %}
+        <li><a href="{% url 'jobs:job_detail' job.pk %}">{{ job.title }}</a> — {{ job.location }}</li>
+      {% empty %}
+        <li>No job offers yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

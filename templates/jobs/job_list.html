@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>Available Government Jobs in Bulacan</h1>
+    <p>Latest job offers posted by government HR and employers.</p>
+  </section>
+
+  <section class="job-list">
+    {% for job in jobs %}
+      <article class="job-card">
+        <h3><a href="{% url 'jobs:job_detail' job.pk %}">{{ job.title }}</a></h3>
+        <p class="meta">Location: {{ job.location }} — Posted: {{ job.created_at|date:"M d, Y" }}</p>
+        <p>{{ job.description|truncatechars:150 }}</p>
+      </article>
+    {% empty %}
+      <p>No jobs yet.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,133 @@
+/* ===== General ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background-color: #f7fbff;
+  color: #333;
+}
+
+/* ===== Header ===== */
+.site-header {
+  background: #b5d8ff;
+  color: #003366;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 3px solid #7fb4ff;
+  border-radius: 0 0 12px 12px;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.top-nav a {
+  color: #003366;
+  margin-left: 15px;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.top-nav a:hover {
+  background: #d5e9ff;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 220px;
+  background: #e8f2ff;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  padding: 15px;
+  border-right: 2px solid #a7cfff;
+  border-radius: 0 20px 20px 0;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 12px 0;
+}
+
+.sidebar a {
+  color: #003366;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background-color: #cfe5ff;
+}
+
+/* ===== Content ===== */
+.content {
+  margin-left: 240px;
+  padding: 25px;
+}
+
+.content h1, .content h2 {
+  color: #003366;
+  border-left: 5px solid #7fb4ff;
+  padding-left: 10px;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: #b5d8ff;
+  color: #003366;
+  text-align: center;
+  padding: 10px;
+  border-top: 3px solid #7fb4ff;
+  border-radius: 12px 12px 0 0;
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  right: 0;
+}
+
+/* ===== Responsive Sidebar ===== */
+.hamburger {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #003366;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .content {
+    margin-left: 0;
+  }
+
+  .hamburger {
+    display: inline-block;
+  }
+
+  .site-footer {
+    left: 0;
+  }
+}

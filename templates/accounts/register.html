@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Register (Applicant or Employer)</h2>
+  <form method="post">
+    {% csrf_token %}
+    <fieldset>
+      <legend>Account</legend>
+      {{ form.as_p }}
+    </fieldset>
+    <fieldset>
+      <legend>Profile</legend>
+      {{ pform.as_p }}
+    </fieldset>
+    <button class="btn">Register</button>
+  </form>
+{% endblock %}

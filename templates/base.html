@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bulacan HR Hiring</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <button id="toggleSidebar" class="hamburger">☰</button>
+    <div class="brand">Bulacan HR — Government Hiring</div>
+    <nav class="top-nav">
+      {% if request.user.is_authenticated %}
+        <span>Hi, {{ request.user.first_name|default:request.user.username }}</span>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Applicant Login</a>
+        <a href="{% url 'accounts:employer_login' %}">Employer Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <ul>
+      {% if not request.user.is_authenticated %}
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'government' %}">Government</a></li>
+        <li><a href="{% url 'accounts:employer_login' %}">Employer Site</a></li>
+      {% else %}
+        {# user is authenticated: check profile role #}
+        {% with profile=request.user.profile %}
+          {% if profile.role == 'applicant' %}
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'accounts:applicant_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'accounts:edit_profile' %}">Settings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'government' %}">Government</a></li>
+            <li><a href="{% url 'accounts:logout' %}">Log out</a></li>
+            <li><a href="{% url 'jobs:job_list' %}">Employer Site</a></li>
+          {% else %}
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'jobs:employer_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'jobs:job_create' %}">Create Job</a></li>
+            <li><a href="{% url 'accounts:employer_edit_profile' %}">Settings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'government' %}">Government</a></li>
+            <li><a href="{% url 'accounts:logout' %}">Log out</a></li>
+            <li><a href="{% url 'home' %}">Applicant Site</a></li>
+          {% endif %}
+        {% endwith %}
+      {% endif %}
+    </ul>
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div>Bulacan Government HR — &copy; {{ now.year }}</div>
+    <div><small>Header & sidebar persistent across pages.</small></div>
+  </footer>
+
+  <script src="{% static 'js/sidebar.js' %}"></script>
+</body>
+</html>

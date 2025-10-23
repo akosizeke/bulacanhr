@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Employer Dashboard</h2>
+  <p>Jobs you posted</p>
+  <a class="btn" href="{% url 'jobs:job_create' %}">Create new job offer</a>
+  <ul>
+    {% for job in jobs %}
+      <li>
+        <a href="{% url 'jobs:job_detail' job.pk %}">{{ job.title }}</a>
+        - <a href="{% url 'jobs:job_edit' job.pk %}">Edit</a>
+      </li>
+    {% empty %}
+      <li>No job posts yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
